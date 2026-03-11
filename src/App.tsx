@@ -1,9 +1,20 @@
 // Reactのフックをインポート（{}で特定のものだけ選ぶ）
 import { useState } from 'react';
 
+//限定的な値だけ入れる部分には型エイリアスを作成
+type SquareValue = "X"|"O"|null;
+
+
+//Squareコンポーネントが受け取るpropsのインターフェイスを設定 ⇨行数指定
+interface SquareProps{
+  value:SquareValue;
+  onSquareClick:()=>void;
+}
+
+
 // 1マスを表すコンポーネント
 // valueとonSquareClickをpropsとして受け取る
-function Square({ value, onSquareClick }) {
+function Square({ value, onSquareClick }:SquareProps) {
   return <button onClick={onSquareClick}>{value}</button>;
 }
 
@@ -103,3 +114,4 @@ export default function Game() {
     </>
   );
 }
+
